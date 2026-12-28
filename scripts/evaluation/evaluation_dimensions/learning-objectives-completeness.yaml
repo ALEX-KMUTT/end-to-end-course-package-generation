@@ -1,0 +1,56 @@
+dimension: learning-objectives-completeness
+target:
+  - source: course_info
+    heading: "Learning Objectives"
+content_note_en: >-
+  The target content given above is the Learning Objectives section. This is a self-contained check
+  -- no other section is needed as context -- looking at whether each objective is a complete
+  statement of one performance: an observable act the learner performs, written with the learner as
+  its subject, bounded by the condition under which it is done and the criterion by which it is
+  judged.
+description_en: >-
+  Each objective is a complete statement of one performance: an observable act the learner performs,
+  written with the learner as its subject, bounded by the condition under which it is done and the
+  criterion by which it is judged.
+checklist:
+  - id: loc-1
+    scope: per_target
+    question: >-
+      Does each objective use an observable action verb -- not 'understand', 'know', or 'be familiar
+      with', and not a bare topic label -- specific enough that two reviewers would look for the
+      same behaviour?
+    critical: false
+
+  - id: loc-2
+    scope: per_target
+    question: >-
+      Does each objective use one main action verb, not multiple independent verbs or outcomes strung
+      together (e.g. "identify and apply")? A subordinate verb that elaborates the main verb's required
+      output (explain, justify, describe, name) still counts as one performance even with a compound
+      object; fail only when the subordinate verb requires a cognitive operation the learner must
+      perform separately from the main verb.
+    critical: false
+    simplified: true
+
+  - id: loc-3
+    scope: per_target
+    question: >-
+      Does each objective state a criterion for adequate performance that a reader could apply to
+      judge the result, rather than leaving 'well enough' to the reader?
+    critical: false
+    simplified: true
+
+  - id: loc-4
+    scope: per_target
+    question: >-
+      Is each objective written as a performance the learner can do after the course, with the
+      learner as the subject, rather than as what the course or instructor will cover?
+    critical: false
+
+  - id: loc-5
+    scope: per_target
+    question: >-
+      Does each objective state the condition under which the learner performs the action -- the
+      situation or input they start from, the tools or references available, or what they may not
+      use?
+    critical: false

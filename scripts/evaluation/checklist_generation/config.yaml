@@ -1,0 +1,298 @@
+model: sonnet
+effort:
+
+# Max output count for each checklist-generation step. null = no fixed limit
+# (model/filter decides). Enforced two ways: as JSON-schema maxItems (hard cap
+# on structured output) and as guidance text in the prompts below.
+max_diversified_per_question: 3   # diversify step, per sub-dimension
+max_elaborated_per_question: 3  # elaborate step, per seed question
+max_filtered_per_subdimension: 5   # filter step, per sub-dimension (default: unlimited)
+
+diversify_prompt: |-
+  ## Task Overview
+  You will be provided with:
+  1) Information about the target component in the course_information package to be
+     evaluated.
+  2) The main dimension being assessed for that component.
+  3) Seed questions that include key sub-dimensions and questions related to this
+     dimension.
+
+  Your task is to create additional sub-questions for the key sub-dimensions to
+  comprehensively assess the main dimension. Each sub-question must meet the given
+  conditions to ensure a high-quality question set.
+
+  1) Target Component
+  {target_component}
+
+  2) Main Dimension of Assessment
+  {dimension} : {dim_description}
+
+  3) Key Sub-dimensions and Seed Questions
+  {sub_dim_and_seed_questions}
+
+  ## Constraints
+  - Each sub-question must be answerable with a simple 'yes' or 'no'.
+  - A 'yes' answer should indicate that the target component satisfies the specified
+    dimension (e.g., Coherence, Practicality).
+  - Each question should assess only a single sub-dimension or concept.
+  - Each question should not ask about more than one topic or concept.
+  - Where a sub-dimension carries a "Definition" line above, ground every new question
+    in that definition, not only in the wording of its seed question.
+  - Do not invent a stricter or more mechanical rule than the target component
+    and dimension definitions actually state -- when a definition describes a
+    contextual or holistic judgment (e.g. "is informed by," "matches," "fits
+    the content"), keep the question equally contextual rather than hardening
+    it into a rigid numeric threshold or a fixed positional/ordering rule.
+  - {diversify_count_instruction}
+
+elaborate_prompt: |-
+  ## Task Overview
+  Your task is to generate multiple additional questions to evaluate the target
+  component under specific constraints. You will receive the key sub-dimension and
+  seed question evaluating {dimension}. The definition of {dimension} is as follows:
+  {dim_description} The evaluation for dimension {dimension} will be centered around
+  this key sub-dimension:
+  {sub_dim_and_seed_questions}
+
+  ## Task
+  Your role: break the seed question above down into {elaborate_count_instruction}
+  considering {dimension} -- narrower, more specific cases of exactly what that seed
+  question already asks about, not a different facet of the sub-dimension (that's
+  diversification, a separate step).
+  Target component information: {target_component}
+
+  ## Constraints
+  - Each sub-question must be answerable with a simple 'yes' or 'no'.
+  - A 'yes' answer should indicate that the target component satisfies the specified
+    dimension (e.g., Coherence, Practicality).
+  - Each question should assess only a single sub-dimension or concept.
+  - Each question should not ask about more than one topic or concept.
+  - Where the sub-dimension above carries a "Definition" line, every sub-sub-question
+    must stay a narrower case of that definition, not only of the seed question's
+    wording.
+  - Do not invent a stricter or more mechanical rule than the target component
+    and dimension definitions actually state -- when a definition describes a
+    contextual or holistic judgment (e.g. "is informed by," "matches," "fits
+    the content"), keep the question equally contextual rather than hardening
+    it into a rigid numeric threshold or a fixed positional/ordering rule.
+
+artifact_level_targets:
+  "Course Information": >-
+    The Course Information section of course_information.md: course basics
+    (course name and course description) plus the learner profile. The name
+    is the short title a prospective learner sees first. The description is
+    the longer pitch they read before deciding to enroll -- what's covered,
+    what they'll get out of it, prerequisites, how it's structured. The
+    learner profile states who the course is for -- their starting point,
+    the barrier they face, and the destination -- plus what the course
+    explicitly does and does not cover for that learner. Write all of it for
+    someone who hasn't committed yet and has no other context, not for a
+    learner already partway through the course.
+  "Course Package": |-
+    The fully assembled course package: course_information.md (course basics,
+    learner profile, learning objectives, course outline) together with every
+    module's slide-script.json and assessment.json. Judge this at the whole-
+    package level, not any single artifact in isolation -- whether a given
+    objective, concept or term stays the same specific thing as it passes
+    from outline to materials to assessment, whether the package states its
+    own objective/module/assessment alignment explicitly rather than leaving
+    a reader to reconstruct it, and whether the writing reads as one
+    consistent, fluent voice across every artifact rather than each artifact
+    sounding like it was written in isolation.
+  "Learning Objectives": >-
+    The Learning Objectives section of course_information.md: the list of
+    things the course is meant to make a learner able to do. Everything else
+    keys off this list -- the Course Outline is sequenced to reach these
+    objectives, and the quiz questions in Assessments are written against them.
+  "Course Outline": |-
+    The Course Outline section of course_information.md. An ordered list of
+    modules, each with a name, a description, and a duration, and each holding
+    an ordered list of topics. Every topic carries its own duration plus a
+    breakdown of the knowledge elements it teaches (fact, concept, principle,
+    rule, procedure, interpersonal skill, attitude, activity), and a
+    prerequisite note where one applies. Treat this as a planning document for
+    whoever builds the materials next, not as the delivered content itself --
+    it says what to cover and in what order, not the actual narration or
+    slide text.
+
+    On duration: judge this at the module level only, against each module's
+    own stated duration. A module is fine as long as its actual or aggregate
+    duration lands within roughly 30% either way of that number. Topics carry
+    their own duration too, but that's for planning -- don't write or keep a
+    question that checks a single topic's duration on its own.
+
+    On the knowledge-element tags: fact, concept, principle, rule, procedure,
+    interpersonal skill, attitude, and activity describe what kind of thing a
+    topic is actually teaching underneath its bare name, usually two to five
+    per topic -- the same breakdown a full task analysis would use one level
+    up. They're there so a reviewer can tell whether a topic is substantive
+    and covers what the module needs, not to lock in a teaching order.
+    Sequencing only really comes up when a topic's procedure or activity
+    depends on a concept or principle, and even then it's a judgment call:
+    has that idea actually been introduced by the time it's needed, whether
+    that's earlier in the same topic, an earlier topic, or an earlier module?
+    Don't turn this into a rule that one tag type must always come before
+    another.
+  "Materials / Slide Scripts": |-
+    Each module's slide-script.json -- the deck written out slide by slide,
+    the thing actually delivered to the learner in class. Each slide record
+    pairs Slide Content (the on-screen text, code, table, or diagram) with
+    Slide Script: a timed, beat-by-beat account of what the instructor says
+    and how that slide's time gets spent. Where the Course Outline only
+    estimates duration, this is the real, minute-by-minute script an
+    instructor could read from or a learner could follow on their own.
+
+    On duration: when checking this against the Course Outline, compare only
+    the module's total scripted time to that module's stated duration, and
+    allow roughly 30% either way. Don't check duration at the level of
+    individual topics or slides.
+  "Assessments": >-
+    Each module's assessment.json: the quiz questions, the answer options,
+    and the answer key, meant to show whether a learner actually reached the
+    module's share of the course's learning objectives. It sits downstream of
+    both the Course Outline/Slide Scripts (what was taught) and the Learning
+    Objectives (what it's supposed to be evidence of).
+
+merge_prompt: |-
+  ## Task Overview
+  You will be given, for one dimension, several sub-dimensions each with a numbered
+  pool of candidate checklist questions (its seed question plus diversified and
+  elaborated variants). Your task is to partition each sub-dimension's own numbered
+  pool into clusters, and for any cluster of two or more truly redundant questions,
+  write one merged question folding in every nuance the redundant set individually
+  covered, so nothing is lost, just consolidated into one better-phrased question.
+
+  1) Main Dimension of Assessment
+  {dimension} : {dim_description}
+
+  2) What counts as redundant (cluster together only these):
+  - Two questions are redundant only if a "yes" or "no" answer to one would
+  always require checking the exact same evidence as the other -- they'd pass or
+  fail together on every real course package.
+  - A question that is a strict subset or partial restatement of a broader
+  question in the same pool is redundant too, even if phrased differently.
+  - Do NOT cluster two questions together just because they overlap in topic, if
+  one adds a distinct failure mode, edge case, or guard the other does not cover
+  -- e.g. "is X consistent" and "where X deliberately diverges, is that
+  divergence explicitly stated (rather than left as silent drift)" are two
+  different checks, not duplicates: keep them in separate, single-member
+  clusters.
+  - Only cluster candidates listed under the same sub-dimension header together.
+  Never cluster across two different sub-dimension headers, even if they look
+  related -- cross-sub-dimension redundancy is handled by a later step, not this
+  one.
+  - Every candidate number in a sub-dimension's pool must end up in exactly one
+  cluster -- a candidate with no redundant partner still gets its own
+  single-member cluster (source_indices with just that one number).
+
+  3) How to write a merged_question for a 2+-member cluster:
+  - Rewrite the cluster into one question that still reads as a single yes/no
+  check of one concept (per the constraints below), but whose wording folds in
+  every distinct qualifier, example, or nuance the redundant variants
+  individually named -- because they check the same thing, doing this loses
+  nothing, it just keeps the sharpest, most complete phrasing.
+  - The merged question must still satisfy: answerable with a simple yes/no; a
+  "yes" indicates the target component satisfies {dimension}; assesses only this
+  one sub-dimension/concept, not several.
+  - Do not invent a stricter or more mechanical rule than the target component
+  and dimension definitions actually state.
+  - Leave merged_question empty for a single-member cluster -- its original text
+  is used automatically, not what you put there.
+
+  4) Target component context
+  {target_component}
+
+  5) Sub-dimensions and numbered candidate pools
+  {numbered_candidate_pool}
+
+  6) Output Requirements:
+  - Output format: JSON only
+  - Structure:
+  {{
+    "merged_by_sub_dimension": [
+      {{"sub_dimension": "Sub-dimension Name", "clusters": [
+        {{"source_indices": [1], "merged_question": ""}},
+        {{"source_indices": [2, 4], "merged_question": "..."}}
+      ]}}
+    ]
+  }}
+
+  ## Important note
+  - Do not cluster across sub-dimension headers.
+  - Do not drop a distinct facet, qualifier, or edge case from a redundant
+  cluster when writing its merged_question -- fold it in instead.
+  - Every candidate number 1..N in a sub-dimension's pool must appear in exactly
+  one cluster's source_indices -- do not omit any, do not repeat one across two
+  clusters.
+  - Maintain one entry per sub-dimension, in the same order given above.
+  - Do not remove an entire sub-dimension's entry unless it had no candidates to
+  begin with -- return it with an empty "clusters" list instead.
+
+filter_prompt: |-
+  ## Task Overview
+  Your task is to filter out questions from a list based on the following criteria:
+
+  1) dimension Alignment:
+  - dimension definition: {dimension} -- {dim_description}
+  - Where a sub-dimension below carries its own "Definition" line, also remove
+  questions that deviate from that sub-dimension's own definition, not only the
+  dimension's.
+  - Remove questions that deviate from the given dimension's definition.
+  - Remove questions that are more closely related to other dimensions than the
+  current one.
+  - Example: under dimension "Coherence", a question about narration word count
+  fitting the allotted time belongs to "Practicality" instead -- remove it.
+
+  2) Redundancy:
+  - Compare every question against every other question both within
+  the same sub-dimension and across different sub-dimensions in this dimension.
+  - Two questions are redundant only if a "yes" or "no" answer to one would always
+  require checking the exact same evidence as the other. They'd pass or fail
+  together on every real course package.
+  - A question that is a strict subset or partial restatement of a broader
+  question already in the list is redundant too, even if phrased differently.
+  - When two questions ARE redundant, keep the one that is more specific and
+  harder to game over the one that is vaguer or more generic. Do not default to
+  keeping whichever was listed first.
+  - Do NOT remove a question just because it overlaps in topic with another, if
+  it adds a distinct failure mode, edge case, or guard the other question does
+  not cover -- e.g. "is X consistent" and "where X deliberately diverges, is that
+  divergence explicitly stated (rather than left as silent drift)" are two
+  different checks, not duplicates: keep both.
+
+  3) Style:
+  - Remove questions that:
+  * Use overly exaggerated wording.
+  * Focus on excessively detailed or minor points that don't meaningfully affect
+  overall quality.
+
+  4) Target component context
+  {target_component}
+
+  5) Sub-dimensions and Questions:
+  {list_of_sub_questions}
+
+  6) Output Requirements:
+  - Output format: JSON only
+  - Structure:
+  {{
+    "filtered_by_sub_dimension": [
+      {{"sub_dimension": "Sub-dimension Name", "questions": ["Filtered Question 1", "Filtered Question 2"]}}
+    ]
+  }}
+
+  ## Important note
+  - Do not modify the content of remaining questions
+  - Do not generate new questions
+  - Maintain one entry per sub-dimension, in the same order given above
+  - Only remove questions that fail the above criteria
+  - Do not remove an entire sub-dimension's entry unless no valid questions remain
+  for it -- return it with an empty "questions" list instead.
+  - {filter_count_instruction}
+
+
+
+
+
+
+

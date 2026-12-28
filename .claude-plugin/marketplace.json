@@ -1,0 +1,16 @@
+{
+  "name": "end-to-end-course-package-generation",
+  "owner": {
+    "name": "Peerawat"
+  },
+  "metadata": {
+    "description": "Marketplace for the instructional-course-builder plugin: multi-agent course design from a JSON course input to a complete course package."
+  },
+  "plugins": [
+    {
+      "name": "instructional-course-builder",
+      "source": "./",
+      "description": "Multi-agent plugin that turns a JSON course input into a full course information package: course document, module directories, assignments, and learning materials."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+dimension: assessments-item-craft
+per_module: true
+target:
+  - source: module_file
+    path: assessment.json
+content_note_en: >-
+  The target content given above is this module's assessment.json. This is a self-contained check --
+  no other section is needed as context -- looking at whether each item is complete enough to
+  administer, and whether a learner who does not know the content could still reach the key from the
+  shape of the item -- option length, words echoed from the stem, a term in the stem that names the
+  answer, or distractors nobody would pick.
+description_en: >-
+  Each item is complete enough to administer, and a learner who does not know the content cannot
+  reach the key from the shape of the item -- option length, words echoed from the stem, a term in
+  the stem that names the answer, or distractors nobody would pick.
+checklist:
+  - id: aic-1
+    scope: per_item
+    item: question
+    question: >-
+      Does every assessment item carry everything needed to administer and mark it in the format it
+      declares -- options and an answer key for choice items, a boolean key for true/false, a model
+      answer and marking basis for constructed response?
+    critical: false
+
+  - id: aic-2
+    scope: per_item
+    item: question
+    question: >-
+      Is the keyed answer free of a length/detail cue -- treating it as within bounds (not a cue)
+      when it is no more than 30% longer than the longest distractor by word or character count, and
+      flagging it only when it exceeds that margin or carries extra qualifying detail/hedging the
+      distractors lack regardless of length?
+    critical: false
+    simplified: true
+
+  - id: aic-3
+    scope: per_item
+    item: question
+    question: >-
+      Judging only each option's main answer, not its extended description -- does the keyed option's
+      main answer repeat a distinctive word/root from the stem that no distractor's main answer does,
+      OR is it the only one whose grammatical number/article/tense agrees with the stem? Fail only on
+      that concrete match, not a general "sounds right" impression.
+    critical: false
+
+  - id: aic-4
+    scope: per_item
+    item: question
+    question: >-
+      Can you (the judge) name each incorrect option's error in one phrase (e.g. "swapped
+      precision/recall formula," "off-by-one in split count")? Your own classification, not something
+      the item must state. "not_pass" if you can only say "it's just wrong."
+    critical: false
+
+  - id: aic-5
+    scope: per_item
+    item: question
+    question: >-
+      Stem avoid vague wording ("which of following") that force option-read to find real question?
+    critical: false
+    simplified: true
+
+  - id: aic-6
+    scope: per_item
+    item: question
+    question: >-
+      Check literally: does the stem itself contain a keyword, name, or detail that directly names or
+      hints the keyed answer, so a learner could guess it from the stem's wording alone without
+      reasoning through the scenario or weighing the options? Fail only on a concrete leaked
+      term/detail, not a general impression. Answer "not_pass" if such leakage exists.
+    critical: false

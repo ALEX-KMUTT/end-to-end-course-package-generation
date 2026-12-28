@@ -1,0 +1,61 @@
+dimension: assessments-objective-coverage
+per_module: true
+target:
+  - source: module_file
+    path: assessment.json
+context:
+  - source: course_info
+    heading: "Learning Objectives"
+content_note_en: >-
+  The target content given above is this module's assessment.json, judged as a whole set rather than
+  item by item. The context content is the Learning Objectives, given so you can check the item
+  set's distribution, count, and demand range actually sample and support each objective it's meant
+  to measure -- do not judge the context itself.
+description_en: >-
+  The set as a whole reaches every objective, at the full range of demand each one states, without
+  piling onto the easiest facet or leaving an objective resting on a single item.
+checklist:
+  - id: aoc-1
+    scope: per_target
+    question: >-
+      Are the items distributed across the objectives, rather than clustering on one or two while the
+      rest get thin or no coverage?
+    critical: false
+
+  - id: aoc-2
+    scope: per_target
+    question: >-
+      Does item set avoid over-representing easiest or most memorable facet of objective while
+      leaving other stated facets untested?
+    critical: false
+
+  - id: aoc-3
+    scope: per_target
+    question: >-
+      For each objective this module targets (not every course-level objective), if any single one
+      of its items were removed, would at least one item for that objective still remain?
+    critical: false
+
+  - id: aoc-4
+    scope: per_target
+    question: >-
+      Does the item set vary contexts/examples across items for a given objective rather than
+      repeating the same scenario in different wording?
+    critical: false
+    simplified: true
+
+  - id: aoc-5
+    scope: per_target
+    question: >-
+      Across whole assessment set, do items testing objectives tagged higher-order
+      (apply/analyze/evaluate) actually use question formats capable of exercising that demand,
+      rather than recall-style phrasing regardless of objective?
+    critical: false
+
+  - id: aoc-6
+    scope: per_target
+    question: >-
+      Where single objective spans multiple demand levels, does item set cover its full demand range
+      rather than only testing its lowest-demand slice?
+    critical: false
+    simplified: true

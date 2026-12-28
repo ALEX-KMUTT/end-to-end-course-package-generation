@@ -1,0 +1,17 @@
+__pycache__/
+.claude-course-trace-target
+/backup/
+.claude/skills/*
+!.claude/skills/skill-writer/
+.env
+/output/
+.agents/
+dev_fixtures/
+dev_fixtures_defect/
+scratchpad/
+**.html
+.DS_Store
+trial-run/
+perturbation_samples/
+/data/
+scripts/evaluation/checklist_generation/output/

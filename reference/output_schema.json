@@ -1,0 +1,56 @@
+{
+  "course": {
+    "name": {
+      "type": "Short text",
+      "description": "Course name that clearly conveys the content and the target audience"
+    },
+    "description": {
+      "type": "Long text",
+      "description": "Overview of what the course covers and how learners will benefit"
+    },
+    "learnerProfile": {
+      "type": "long Text / List",
+      "description": "Description of the target learners — job role, prior knowledge, and expectations"
+    },
+    "learningObjective": {
+      "type": "Long Text / List",
+      "description": "What the course sets out to make learners able to do — stated as measurable, observable learner actions"
+    },
+    "modules": {
+      "type": "List",
+      "description": "The full sequence of modules that make up the course — an array of module objects, each shaped as described in \"items\"",
+      "items": {
+        "name": {
+          "type": "Short text",
+          "description": "Name of the sub-module within the course"
+        },
+        "description": {
+          "type": "long text",
+          "description": "Description of the sub-module within the course"
+        },
+        "duration": {
+          "type": "Number / Time",
+          "description": "Estimated time needed to complete the module"
+        },
+        "outline": {
+          "type": "List / Structure",
+          "description": "Sequence of topics within the module, each with an estimated duration, a nested breakdown of the type-labeled knowledge elements (fact/concept/principle/rule/procedure/interpersonal skill/attitude/activity) it teaches, and a prerequisite note where one applies. See course-outline-instruction.md."
+        },
+        "resources": {
+          "type": "List / Links",
+          "description": "Reference sources and supplementary media for the module — e.g. reference books/papers, best-practice articles, tutorial links, and videos"
+        },
+        "slideScript": {
+          "type": "Array (JSON)",
+          "description": "The slide's own on-screen content plus the lecture script / instructor notes accompanying each slide.",
+          "file": "Written as its own file inside that module's directory (see the output package structure) — the final deliverable for that module's slides, e.g. modules/<module name>/slide-script.json"
+        },
+        "quiz": {
+          "type": "Object (JSON)",
+          "description": "Set of questions assessing learner understanding, stored as JSON.",
+          "file": "Written as its own file inside that module's directory, e.g. modules/<module name>/assessment.json"
+        }
+      }
+    }
+  }
+}

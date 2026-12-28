@@ -1,0 +1,22 @@
+{
+  "Slide No.": {
+    "type": "integer",
+    "description": "ลำดับหมายเลขของสไลด์ในชุดการนำเสนอ ใช้สำหรับอ้างอิงตำแหน่งและลำดับการแสดงผล (Sequential number identifying the slide's position within the full deck.)"
+  },
+  "Slide Title": {
+    "type": "short text",
+    "description": "ชื่อหัวข้อของสไลด์นั้น ๆ สรุปใจความหลักที่สไลด์ต้องการสื่อในประโยคสั้น ๆ (The headline/title of the slide, summarizing its main topic in a brief phrase.)"
+  },
+  "Slide Type": {
+    "type": "short text / category",
+    "description": "ประเภทของสไลด์ เช่น บทนำ (Title/Intro), การเปรียบเทียบแนวคิด (Concept), การสาธิต (Demo), หรือแบบฝึกหัด (Activity) ใช้จัดหมวดหมู่บทบาทของสไลด์ในโครงสร้างบทเรียน (Categorical label indicating the slide's function within the lesson, e.g. Title/Intro, Concept, Demo, Activity.)"
+  },
+  "Slide Content (เนื้อหาบนสไลด์)": {
+    "type": "long text",
+    "description": "เนื้อหาที่ปรากฏบนหน้าสไลด์จริง เขียนบรรทัดละหนึ่งองค์ประกอบ แต่ละบรรทัดขึ้นต้นด้วยแท็กชนิดขององค์ประกอบในวงเล็บเหลี่ยม แล้วตามด้วยเนื้อหาของมัน เลือกใช้เฉพาะแท็กที่สไลด์นั้นใช้จริง ไม่ต้องใส่แท็กที่ไม่ได้ใช้ แท็กที่เป็นข้อความ: [heading] [bullet] [code] [table] แท็กที่เป็นภาพ: [image] [diagram] [chart] [screenshot] โดยแท็กภาพต้องเขียนบรรยายสิ่งที่ภาพนั้นแสดงออกมาตรงๆ ให้ผู้อ่านเห็นภาพได้โดยไม่ต้องเห็นสไลด์ ไม่ใช่คำสั่งงานถึงนักออกแบบ (The literal content that appears on the slide, one element per line, each line opening with its element-type tag in square brackets followed by that element's content. Use only the tags that slide actually uses -- omit the rest. Text tags: [heading], [bullet], [code], [table]. Visual tags: [image], [diagram], [chart], [screenshot] -- each stating what the visual shows in spelled-out detail, so a reader grasps the slide without seeing it, never a directive to a designer.)"
+  },
+  "Slide Script (บทบรรยาย)": {
+    "type": "long text",
+    "description": "บทพูดของสไลด์นั้น เขียนเป็น transcript log แบ่งเป็นช่วง ๆ ตามลำดับหัวข้อ/ประเด็นที่พูด แต่ละบรรทัดขึ้นต้นด้วยระยะเวลาโดยประมาณของช่วงนั้นในวงเล็บเหลี่ยม เช่น '[~20s] Recap: ...' ตามด้วยชื่อหัวข้อสั้น ๆ และคำบรรยายของช่วงนั้น ไม่ใช่ย่อหน้ายาวต่อเนื่อง (The narration script for the slide, written as a transcript log — a sequence of timed beats in delivery order, not one continuous paragraph. Each line opens with that beat's approximate duration in brackets, e.g. '[~20s] Recap: ...', followed by a short topic label and the narration for that beat.)"
+  }
+}

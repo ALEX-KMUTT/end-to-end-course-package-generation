@@ -1,0 +1,92 @@
+dimension: course-outline-soundness
+target:
+  - source: course_info
+    heading: "Course Outline"
+context:
+  - source: course_info
+    heading: "Learner Profile"
+content_note_en: >-
+  The target content given above is the Course Outline. The context content is the Learner Profile,
+  given so you can tell whether a term, concept, or tool the outline uses without introducing it is
+  something the profile already grants the learner -- do not judge the profile itself.
+description_en: >-
+  The outline holds together as a teachable sequence: nothing is used before the learner has it,
+  each step up between modules is accounted for, a revisit adds depth rather than repeating, and the
+  modules and topics are bounded at sizes a learner can take in -- with every module giving the
+  learner something to practise.
+checklist:
+  - id: cos-1
+    scope: per_target
+    question: >-
+      Does each module containing procedures also contain an activity practicing them?
+    critical: false
+
+  - id: cos-2
+    scope: per_target
+    question: >-
+      Does every module include at least one topic focusing on practicing learned procedure/skill?
+    critical: false
+    simplified: true
+
+  - id: cos-3
+    scope: per_target
+    question: >-
+      Does the module order avoid assuming any terminology, concept, or tool before it has been
+      introduced, unless the learner profile already states the learner has it?
+    critical: false
+
+  - id: cos-4
+    scope: per_target
+    question: >-
+      Where a topic carries a prerequisite note, has that prerequisite been introduced at an earlier
+      point in the course, or is it something the learner profile states the learner already has?
+    critical: false
+
+  - id: cos-5
+    scope: per_target
+    question: >-
+      Where a later module revisits a topic or knowledge element from an earlier module, does its
+      breakdown list additional depth beyond what the earlier module had?
+    critical: false
+    simplified: true
+
+  - id: cos-6
+    scope: per_target
+    question: >-
+      For each pair of adjacent modules, does difficulty/depth step up by an amount the topic
+      breakdowns and prerequisite notes can account for, with no unexplained jump?
+    critical: false
+    simplified: true
+
+  - id: cos-7
+    scope: per_target
+    question: >-
+      Does no later module's knowledge-element mix drop to a lower cognitive level than an earlier
+      module without an accompanying increase in scope?
+    critical: false
+
+  - id: cos-8
+    scope: per_target
+    question: >-
+      Does each module avoid holding so many topics that it loses a single focus?
+    critical: false
+    simplified: true
+
+  - id: cos-9
+    scope: per_target
+    question: >-
+      Is every topic short enough to be taken in one sitting?
+    critical: false
+
+  - id: cos-10
+    scope: per_target
+    question: >-
+      Are the modules comparable enough in size that none dominates?
+    critical: false
+
+  - id: cos-11
+    scope: per_target
+    question: >-
+      Within each module, where a topic depends on something that same module introduces, does the
+      introducing topic come first?
+    critical: false

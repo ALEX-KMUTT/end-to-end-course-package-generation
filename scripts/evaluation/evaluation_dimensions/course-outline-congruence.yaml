@@ -1,0 +1,92 @@
+dimension: course-outline-congruence
+target:
+  - source: course_info
+    heading: "Course Outline"
+context:
+  - source: course_info
+    heading: "Learner Profile"
+  - source: course_info
+    heading: "Learning Objectives"
+content_note_en: >-
+  The target content given above is the Course Outline. The context content is the Learner Profile
+  and the Learning Objectives, given so you can check the outline's coverage against what each
+  objective demands and its starting point against what the profile grants the learner -- do not
+  judge the profile or objectives themselves.
+description_en: >-
+  The outline agrees with the two documents it answers to. Every objective is reached by modules
+  that genuinely develop it and given a share of the course matching its demand; every module earns
+  its place against a stated objective; and the whole thing starts, paces, and omits according to
+  what the learner profile says the learner already has.
+checklist:
+  - id: coc-1
+    scope: per_target
+    question: >-
+      Is each objective's full scope covered by the modules that serve it, with no part left
+      unaddressed?
+    critical: false
+
+  - id: coc-2
+    scope: per_target
+    question: >-
+      Does each module serve at least one stated objective it was built for, rather than merely
+      sharing a topic-level theme with one?
+    critical: false
+
+  - id: coc-3
+    scope: per_target
+    question: >-
+      For each module claiming to serve a given objective, do that module's own listed topics (not
+      just its description) actually substantiate coverage of that objective?
+    critical: false
+    simplified: true
+
+  - id: coc-4
+    scope: per_target
+    question: >-
+      Does every objective with a doing verb have an activity somewhere in the outline where the
+      learner performs it, rather than only content explaining it?
+    critical: false
+    simplified: true
+
+  - id: coc-5
+    scope: per_target
+    question: >-
+      For each module, do the topics' aggregate knowledge-element count stay teachable within that
+      module's stated duration for a learner starting at the stated level?
+    critical: false
+
+  - id: coc-6
+    scope: per_target
+    question: >-
+      Does the first module depend only on what the learner profile says the learner already has?
+    critical: false
+    simplified: true
+
+  - id: coc-7
+    scope: per_target
+    question: >-
+      Do objectives avoid assuming mastery of any skill that course itself set out to teach (no
+      circular prerequisite)?
+    critical: false
+
+  - id: coc-8
+    scope: per_target
+    question: >-
+      Does each gap or barrier the learner profile names have content in the outline that addresses
+      it?
+    critical: false
+
+  - id: coc-9
+    scope: per_target
+    question: >-
+      Does the outline avoid teaching content, tools, or terminology the profile says the learner
+      already has, unless it states a reason for revisiting it?
+    critical: false
+
+  - id: coc-10
+    scope: per_target
+    question: >-
+      Does the share of the course given to each objective match its demand, with the more demanding
+      objectives receiving more content than the simpler ones?
+    critical: false
+    simplified: true

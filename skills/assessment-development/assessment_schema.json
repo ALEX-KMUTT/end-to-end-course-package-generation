@@ -1,0 +1,48 @@
+{
+  "quiz_id": {
+    "type": "short text / identifier",
+    "description": "รหัสเฉพาะของแบบทดสอบ ใช้อ้างอิงว่าแบบทดสอบนี้อยู่ในโมดูลใด (เช่น M2-Q1 = โมดูล 2 แบบทดสอบที่ 1) (Unique identifier for the quiz, used to reference which module and quiz number it belongs to, e.g. 'M2-Q1' = Module 2, Quiz 1.)"
+  },
+  "module": {
+    "type": "short text",
+    "description": "ชื่อโมดูล/บทเรียนที่แบบทดสอบนี้เกี่ยวข้อง บอกภาพรวมว่าแบบทดสอบครอบคลุมเนื้อหาเรื่องใด (Name of the module/lesson this quiz belongs to, indicating the overall topic the quiz covers.)"
+  },
+  "pass_score": {
+    "type": "integer",
+    "description": "คะแนนขั้นต่ำที่ผู้เรียนต้องทำได้เพื่อผ่านแบบทดสอบนี้ ต้องเป็นค่าเปอร์เซ็นต์เสมอ (0-100) ห้ามใช้คะแนนดิบ (Minimum score a learner must achieve to pass the quiz. Must always be expressed as a percentage (0-100), never a raw point total.)"
+  },
+  "questions": {
+    "type": "array of objects",
+    "description": "รายการคำถามทั้งหมดในแบบทดสอบ แต่ละรายการประกอบด้วยรายละเอียดคำถาม ตัวเลือก คำตอบ และคะแนน (List of all questions in the quiz. Each item contains the question details, options, correct answer, and score.)",
+    "items": {
+      "id": {
+        "type": "integer",
+        "description": "ลำดับ/หมายเลขของคำถามภายในแบบทดสอบ ใช้อ้างอิงและจัดเรียงลำดับการแสดงผล (Sequential number identifying the question's order within the quiz.)"
+      },
+      "type": {
+        "type": "short text / category",
+        "description": "ประเภทของคำถาม เช่น 'single_choice' (เลือกคำตอบเดียวจากหลายตัวเลือก) หรือ 'true_false' (ถูก/ผิด) กำหนดรูปแบบการแสดงผลและวิธีตรวจคำตอบ (Category of question, e.g. 'single_choice' for multiple-choice with one correct answer, or 'true_false' for a boolean question. Determines the answer format and grading logic.)"
+      },
+      "target_level": {
+        "type": "short text / category",
+        "description": "ระดับการคิดที่โจทย์ข้อนี้ตั้งใจวัด ตาม assessment target ที่วางไว้ตอนออกแบบ ใช้ค่าใดค่าหนึ่ง: 'recall_or_comprehension' (จำ/เข้าใจ) หรือ 'apply_or_higher' (ประยุกต์/วิเคราะห์ขึ้นไป) ไม่ใช่ข้อความอิสระ (The cognitive demand level this item is deliberately designed to test, matching the assessment target it was planned against. One of exactly two values: 'recall_or_comprehension' or 'apply_or_higher' — not free text. Scopes demand-level-alignment checks so a deliberately lower-order supporting item isn't held to a higher-order objective's bar.)"
+      },
+      "question": {
+        "type": "long text",
+        "description": "ข้อความของโจทย์คำถามที่แสดงให้ผู้เรียนอ่านและตอบ (The question text/prompt presented to the learner.)"
+      },
+      "options": {
+        "type": "array of short text",
+        "description": "รายการตัวเลือกคำตอบให้ผู้เรียนเลือก ใช้เฉพาะกับคำถามประเภท single_choice (หรือหลายตัวเลือกอื่น ๆ) ไม่มีในคำถามประเภท true_false (List of answer choices presented to the learner. Applicable to 'single_choice' type questions; omitted for 'true_false' type questions.)"
+      },
+      "answer": {
+        "type": "short text or boolean",
+        "description": "คำตอบที่ถูกต้องของคำถามนั้น ๆ หากเป็น single_choice จะเป็นข้อความที่ตรงกับหนึ่งใน options หากเป็น true_false จะเป็นค่า boolean (true/false) (The correct answer for the question. For 'single_choice', this is a text value matching one of the options; for 'true_false', this is a boolean value.)"
+      },
+      "score": {
+        "type": "integer",
+        "description": "คะแนนที่ผู้เรียนจะได้รับหากตอบคำถามข้อนี้ถูกต้อง (Points awarded to the learner if this question is answered correctly.)"
+      }
+    }
+  }
+}

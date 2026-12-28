@@ -1,0 +1,90 @@
+dimension: learning-objectives-appropriateness
+target:
+  - source: course_info
+    heading: "Learning Objectives"
+context:
+  - source: course_info
+    heading: "Learner Profile"
+content_note_en: >-
+  The target content given above is the Learning Objectives section. The context content is the
+  Learner Profile, given so you can check each objective's reach against what that learner already
+  has and against the gap the profile names -- do not judge the profile itself.
+description_en: >-
+  Each objective is appropriate for the learner the profile describes: reachable from what that
+  learner already has, declared wherever it reaches beyond it, pitched above what they can already
+  do, achievable in the time and starting experience stated, and -- taken together -- enough to
+  close the gap the profile names.
+checklist:
+  - id: lolf-1
+    scope: per_target
+    question: >-
+      Is each objective reachable from the prior knowledge the profile establishes?
+    critical: false
+
+  - id: lolf-2
+    scope: per_target
+    question: >-
+      Are the objectives free of assumptions about prior knowledge/skill that the profile
+      contradicts?
+    critical: false
+    simplified: true
+
+  - id: lolf-3
+    scope: per_target
+    question: >-
+      Where an objective assumes knowledge beyond learner profile's stated baseline, is that gap
+      named in the objective's own wording (e.g. as a scaffolding step or explicit prerequisite)
+      instead of silently assumed away?
+    critical: false
+
+  - id: lolf-4
+    scope: per_target
+    question: >-
+      Is the number and scope of objectives realistic for the learner's stated starting experience,
+      rather than demanding the learner first close a prerequisite gap on their own to keep pace?
+    critical: false
+    simplified: true
+
+  - id: lolf-5
+    scope: per_target
+    question: >-
+      Is the number and scope of the objectives achievable within the course's stated duration for a
+      learner at the profile's stated starting point?
+    critical: false
+
+  - id: lolf-6
+    scope: per_target
+    question: >-
+      If a learner fully met every stated objective, would the learner profile's stated gap count as
+      closed, rather than only partially closed?
+    critical: false
+    simplified: true
+
+  - id: lolf-7
+    scope: per_target
+    question: >-
+      Where the learner profile's stated gap involves applying a skill under complex or unpredictable
+      real-world conditions, do the objectives demand that same complexity, rather than a simplified
+      or textbook-clean version of it?
+    critical: false
+
+  - id: lolf-8
+    scope: per_target
+    question: >-
+      For content the profile says the learner already knows, does the objective demand application
+      or analysis rather than recall?
+    critical: false
+    simplified: true
+
+  - id: lolf-9
+    scope: per_target
+    question: >-
+      Is at least one objective a performance the learner would carry out in the setting the profile
+      describes, rather than one defined only by how the course's own assessment checks it?
+    critical: false
+
+  - id: lolf-10
+    scope: per_target
+    question: >-
+      Is each objective something the profile says the learner cannot yet do?
+    critical: false

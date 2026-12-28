@@ -1,0 +1,47 @@
+dimension: materials-slide-scripts-time-management
+per_module: true
+target:
+  - source: module_file
+    path: slide-script.json
+context:
+  - source: course_info_module
+content_note_en: >-
+  The target content given above is this module's slide-script.json. The context content is this
+  module's own outline entry from course_information.md (its stated duration), given so you can
+  check the deck's size and its declared beat times against the duration the outline gives this
+  module -- do not judge the outline itself. Applies only to a course that states durations; answer
+  every question "na" where it does not, and report the absence rather than scoring it.
+description_en: >-
+  The deck's size and its declared beat times fit the duration the outline gives each module and
+  topic. Applies only to a course that states durations; answered `na` throughout where it does not,
+  and the absence is reported rather than scored.
+checklist:
+  - id: mtm-1
+    scope: per_target
+    question: >-
+      Does the module's total scripted time (narration plus activity and break time) fall within
+      roughly 30% of the module's stated duration?
+    critical: false
+
+  - id: mtm-2
+    scope: per_target
+    question: >-
+      Where a beat includes non-narration activity (demo, code walkthrough, pause for student work),
+      does the marked time account for that activity alongside the narration?
+    critical: false
+    simplified: true
+
+  - id: mtm-3
+    scope: per_target
+    question: >-
+      Is each module's deck sized to its stated duration, rather than carrying more slides than that
+      time allows?
+    critical: false
+    simplified: true
+
+  - id: mtm-4
+    scope: per_target
+    question: >-
+      Does the deck avoid modules whose slide count falls far short of the time the outline gives
+      them?
+    critical: false

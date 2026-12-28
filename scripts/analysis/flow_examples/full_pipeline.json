@@ -1,0 +1,287 @@
+{
+  "_comment": "Full course build: teaching-faculty root through read-testing. Edit freely -- see flow_conformance.py docstring for the phase grammar. Course-level phases are 'optional' since a fix/continuation run may skip phases already done in a prior session. Module dev is hardcoded to 4 slots (module-dev-1..4, each optional) as an upper bound -- the script has no way to read the actual module count out of course-design's output, so a build with fewer modules just leaves the extra slots unmatched instead of failing. NOTE: occurrence position = spawn order this session, not the module's own number label (e.g. a 'fix' session that only touches module 2 has module-2's teaching-assistant land in slot 1, not slot 2). Every phase below lists all 9 config fields explicitly, even where the value equals the default, so nothing is implicit.",
+
+  "phases": [
+    {
+      "id": "learner-analysis",
+      "parent": null,
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "learner-analysis",
+      "order_check": true,
+      "checks": ["Skill:learner-analysis"]
+    },
+    {
+      "id": "learner-analysis-qa",
+      "_comment": "Validates the learner profile and objectives right after learner-analysis, before course-design starts. agent_check reads the profile/objectives checkpoint's own reference files (course-validation SKILL.md Step 1) -- 'Skill:course-validation' alone can't tell this checkpoint apart from course-design-qa, since both call the same skill.",
+      "parent": null,
+      "agent": "instructional-designer",
+      "agent_check": "Read:learner-profile-instruction.md|Read:objective-instruction.md",
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "learner-analysis-qa",
+      "order_check": true,
+      "checks": ["Skill:course-validation"]
+    },
+    {
+      "id": "learner-analysis-recheck",
+      "_comment": "Same live instructional-designer instance as learner-analysis-qa rereads course_information.md after a revision -- no new spawn. Optional: skipped when QA flagged no issues.",
+      "parent": "learner-analysis-qa",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "learner-analysis-recheck",
+      "order_check": true,
+      "checks": ["Read:course_information.md"]
+    },
+
+    {
+      "id": "course-design",
+      "_comment": "course-research feeds design with evidence; WebSearch/WebFetch are the tools course-research actually uses to gather it.",
+      "parent": null,
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "course-design",
+      "order_check": true,
+      "checks": [
+        "Skill:course-design",
+        "Skill:course-research",
+        "WebSearch|WebFetch"
+      ]
+    },
+    {
+      "id": "course-design-qa",
+      "_comment": "Same course-validation skill as learner-analysis-qa, but agent_check filters by the outline/basics checkpoint's own reference files, so a stray recheck-respawn of the profile/objectives checkpoint (which reads different reference files) can't land in this pool and steal an occurrence slot. Occurrence counts within this filtered pool, so it's the 1st match here, not the 2nd instructional-designer spawn overall.",
+      "parent": null,
+      "agent": "instructional-designer",
+      "agent_check": "Read:course-outline-instruction.md|Read:course-basics-instruction.md",
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "course-design-qa",
+      "order_check": true,
+      "checks": ["Skill:course-validation"]
+    },
+    {
+      "id": "course-design-recheck",
+      "_comment": "Same live instructional-designer instance as course-design-qa rereads course_information.md after a revision -- no new spawn. Optional: skipped when QA flagged no issues.",
+      "parent": "course-design-qa",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "course-design-recheck",
+      "order_check": true,
+      "checks": ["Read:course_information.md"]
+    },
+
+    {
+      "id": "module-dev-1",
+      "_comment": "order_group: modules may be delegated to subagents concurrently, so don't compare module-dev-N against each other -- only the group as a whole against course-design-qa before it and package-qa after.",
+      "parent": null,
+      "agent": "teaching-assistant",
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "module-dev",
+      "order_check": true,
+      "checks": [
+        "Skill:slide-scripts-development",
+        "Write:slide-script.json",
+        "Skill:assessment-development",
+        "Write:assessment.json"
+      ]
+    },
+    {
+      "id": "module-qa-first-1",
+      "parent": "module-dev-1",
+      "agent": "instructional-designer",
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": false,
+      "order_group": "module-qa-first-1",
+      "order_check": true,
+      "checks": ["Read:slide-script.json", "Read:assessment.json", "Skill:slide-scripts-validation", "Skill:assessment-validation"]
+    },
+    {
+      "id": "module-qa-recheck-1",
+      "_comment": "Same live instructional-designer instance as module-qa-first-1 rereads after teaching-assistant's revision -- no new spawn.",
+      "parent": "module-qa-first-1",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "module-qa-recheck-1",
+      "order_check": true,
+      "checks": ["Read:slide-script.json|Read:assessment.json"]
+    },
+
+    {
+      "id": "module-dev-2",
+      "parent": null,
+      "agent": "teaching-assistant",
+      "agent_check": null,
+      "occurrence": [2, 2],
+      "optional": false,
+      "ordered": true,
+      "order_group": "module-dev",
+      "order_check": true,
+      "checks": [
+        "Skill:slide-scripts-development",
+        "Write:slide-script.json",
+        "Skill:assessment-development",
+        "Write:assessment.json"
+      ]
+    },
+    {
+      "id": "module-qa-first-2",
+      "parent": "module-dev-2",
+      "agent": "instructional-designer",
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": false,
+      "order_group": "module-qa-first-2",
+      "order_check": true,
+      "checks": ["Read:slide-script.json", "Read:assessment.json", "Skill:slide-scripts-validation", "Skill:assessment-validation"]
+    },
+    {
+      "id": "module-qa-recheck-2",
+      "_comment": "Same live instructional-designer instance as module-qa-first-2 rereads after teaching-assistant's revision -- no new spawn.",
+      "parent": "module-qa-first-2",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "module-qa-recheck-2",
+      "order_check": true,
+      "checks": ["Read:slide-script.json|Read:assessment.json"]
+    },
+
+    {
+      "id": "module-dev-3",
+      "parent": null,
+      "agent": "teaching-assistant",
+      "agent_check": null,
+      "occurrence": [3, 3],
+      "optional": false,
+      "ordered": true,
+      "order_group": "module-dev",
+      "order_check": true,
+      "checks": [
+        "Skill:slide-scripts-development",
+        "Write:slide-script.json",
+        "Skill:assessment-development",
+        "Write:assessment.json"
+      ]
+    },
+    {
+      "id": "module-qa-first-3",
+      "parent": "module-dev-3",
+      "agent": "instructional-designer",
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": false,
+      "order_group": "module-qa-first-3",
+      "order_check": true,
+      "checks": ["Read:slide-script.json", "Read:assessment.json", "Skill:slide-scripts-validation", "Skill:assessment-validation"]
+    },
+    {
+      "id": "module-qa-recheck-3",
+      "_comment": "Same live instructional-designer instance as module-qa-first-3 rereads after teaching-assistant's revision -- no new spawn.",
+      "parent": "module-qa-first-3",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "module-qa-recheck-3",
+      "order_check": true,
+      "checks": ["Read:slide-script.json|Read:assessment.json"]
+    },
+
+    {
+      "id": "module-dev-4",
+      "parent": null,
+      "agent": "teaching-assistant",
+      "agent_check": null,
+      "occurrence": [4, 4],
+      "optional": false,
+      "ordered": true,
+      "order_group": "module-dev",
+      "order_check": true,
+      "checks": [
+        "Skill:slide-scripts-development",
+        "Write:slide-script.json",
+        "Skill:assessment-development",
+        "Write:assessment.json"
+      ]
+    },
+    {
+      "id": "module-qa-first-4",
+      "parent": "module-dev-4",
+      "agent": "instructional-designer",
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": false,
+      "ordered": false,
+      "order_group": "module-qa-first-4",
+      "order_check": true,
+      "checks": ["Read:slide-script.json", "Read:assessment.json", "Skill:slide-scripts-validation", "Skill:assessment-validation"]
+    },
+    {
+      "id": "module-qa-recheck-4",
+      "_comment": "Same live instructional-designer instance as module-qa-first-4 rereads after teaching-assistant's revision -- no new spawn.",
+      "parent": "module-qa-first-4",
+      "agent": null,
+      "agent_check": null,
+      "occurrence": [1, 1],
+      "optional": true,
+      "ordered": true,
+      "order_group": "module-qa-recheck-4",
+      "order_check": true,
+      "checks": ["Read:slide-script.json|Read:assessment.json"]
+    },
+
+    {
+      "id": "package-qa",
+      "parent": null,
+      "agent": "instructional-designer",
+      "agent_check": "Skill:package-validation",
+      "occurrence": [0, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "package-qa",
+      "order_check": true,
+      "checks": ["Skill:package-validation"]
+    },
+
+    {
+      "id": "read-testing",
+      "parent": null,
+      "agent": "student",
+      "agent_check": null,
+      "occurrence": [0, 1],
+      "optional": false,
+      "ordered": true,
+      "order_group": "read-testing",
+      "order_check": true,
+      "checks": ["Skill:read-testing"]
+    }
+  ]
+}

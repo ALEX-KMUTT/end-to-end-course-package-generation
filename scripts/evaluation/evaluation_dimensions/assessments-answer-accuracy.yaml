@@ -1,0 +1,42 @@
+dimension: assessments-answer-accuracy
+per_module: true
+target:
+  - source: module_file
+    path: assessment.json
+context:
+  - source: module_file
+    path: slide-script.json
+content_note_en: >-
+  The target content given above is this module's assessment.json. The context content is this
+  module's own slide-script.json, given so you can check each item's content and keyed answer are
+  factually correct and consistent with what the module actually taught -- do not judge the context
+  itself.
+description_en: >-
+  The content of each item is correct, exactly one answer is defensible, and the item agrees with
+  what the module taught or stands up on its own where it goes beyond it.
+checklist:
+  - id: aac-1
+    scope: per_item
+    item: question
+    question: >-
+      Is every item's content -- stem, options, and keyed answer -- factually correct?
+    critical: false
+    simplified: true
+
+  - id: aac-2
+    scope: per_item
+    item: question
+    question: >-
+      Does each item have exactly one defensible answer, with distractors that are genuinely wrong
+      rather than arguable?
+    critical: false
+    simplified: true
+
+  - id: aac-3
+    scope: per_item
+    item: question
+    question: >-
+      Does each item agree with what the module taught, or stand as independently correct where it
+      goes beyond it?
+    critical: false
+    simplified: true

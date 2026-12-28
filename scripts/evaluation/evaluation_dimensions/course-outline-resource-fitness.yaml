@@ -1,0 +1,43 @@
+dimension: course-outline-resource-fitness
+target:
+  - source: course_info
+    heading: "Course Outline"
+content_note_en: >-
+  The target content given above is the Course Outline, including each module's listed resources
+  where present. This is a self-contained check -- no other section is needed as context -- looking
+  at whether each resource is identifiable on its own terms, framed against what the module needs,
+  given a use specific and distinct from its neighbours, and scoped close to the module it serves.
+description_en: >-
+  Where the outline lists resources for its modules, each resource is identifiable on its own terms,
+  framed against what this module needs rather than what the source is about, given a use that is
+  specific and distinct from its neighbours, and scoped close to the module it serves.
+checklist:
+  - id: rf-1
+    scope: per_target
+    question: >-
+      Is each resource identifiable from its own entry -- naming a specific work, its author or
+      publisher, and a locator -- without consulting another document?
+    critical: false
+
+  - id: rf-2
+    scope: per_target
+    question: >-
+      Does each relevance note say what the resource gives this particular module, rather than
+      restating what the resource itself is about?
+    critical: false
+    simplified: true
+
+  - id: rf-3
+    scope: per_target
+    question: >-
+      Does each resource carry an intended use specific enough to act on, and one that differs from
+      the uses of the other resources in the same module?
+    critical: false
+
+  - id: rf-4
+    scope: per_target
+    question: >-
+      Does each resource's scope stay close to what the module covers, rather than being a broad
+      work cited for a narrow point without saying which part matters?
+    critical: false
+    simplified: true

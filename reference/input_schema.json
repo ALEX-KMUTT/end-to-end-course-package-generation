@@ -1,0 +1,75 @@
+{
+  "course_structure": {
+    "domain": {
+      "type": "short text",
+      "description": "The subject area or field the course belongs to (e.g. 'Data Science', 'Project Management')."
+    },
+    "language": {
+      "type": "short text",
+      "description": "The language used for teaching and for preparing course materials/documents (e.g. 'English', 'Thai')."
+    },
+    "learning_goal": {
+      "type": "list of short text",
+      "description": "The skills or objectives learners should walk away with, as a list of short, specific statements — one entry per goal, not one combined sentence."
+    },
+    "additional_context": {
+      "type": "long text",
+      "description": "Extra supporting information about the course's structure — e.g. tools used, constraints, or specific topics to focus on."
+    },
+    "duration": {
+      "type": "number & unit",
+      "description": "Total estimated time to complete the entire course, across all modules combined, expressed as a number and a unit (e.g. '8 hours', '2 weeks')."
+    }
+  },
+  "learner_profile": {
+    "background_knowledge": {
+      "type": "long text",
+      "description": "Prior knowledge or experience the learner already has coming into the course."
+    },
+    "education_level": {
+      "type": "short text",
+      "description": "Formal education level of the learner. Fixed value for this use case.",
+      "value": "non-degree"
+    },
+    "role": {
+      "type": "short text",
+      "description": "The learner's job title, function, or position (e.g. 'HR Manager', 'Software Developer')."
+    },
+    "need_and_barriers": {
+      "type": "long text",
+      "description": "What the learner needs or wants from the course, or skill-related problems/gaps they want this course to eliminate (e.g. needing to report statistics to non-technical executives; gaps in technical background)."
+    },
+    "domain_expertise": {
+      "type": "short text",
+      "description": "The learner's proficiency level in the course domain.",
+      "enum": ["beginner", "intermediate", "advanced"]
+    }
+  },
+  "instructor_preference": {
+    "emphasis_and_intent": {
+      "type": "long text | null",
+      "description": "Topics or points the instructor wants to give special emphasis to while teaching (e.g. 'practical application over theory'). Null if no preference is provided."
+    },
+    "style": {
+      "type": "short text | null",
+      "description": "The preferred tone, atmosphere, or delivery process for the content (e.g. 'conversational', 'formal', 'case-study driven'). Null if no preference is provided."
+    },
+    "assessment_focus": {
+      "type": "short text | null",
+      "description": "The type or format of test the instructor is interested in or wants emphasized (e.g. 'case-study based scenarios', 'multiple-choice recall questions'). Null if no preference is provided."
+    },
+    "assessment_format": {
+      "type": "short text",
+      "description": "The format used to assess learner understanding. Fixed value for this use case.",
+      "value": "quiz"
+    }
+  },
+  "institutional_requirement": {
+    "type": "long text | null",
+    "description": "Extra supporting information about the institution's policies, constraints, or requirements (e.g. data confidentiality rules, not just formal accreditation standards). Null if no such policy/constraint applies."
+  },
+  "user_reference": {
+    "type": "long text | null",
+    "description": "A link, file path, or folder path to an existing course, curriculum, or book the instructor wants used as the mandatory core reference to adapt the outline from. When set, course-research treats it as the core reference outright — no search, no competing-candidate recheck. Null if the instructor has no specific reference in mind and wants course-research to find one itself."
+  }
+}

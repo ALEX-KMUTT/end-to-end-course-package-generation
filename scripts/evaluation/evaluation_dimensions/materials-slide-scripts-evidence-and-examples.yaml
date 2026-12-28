@@ -1,0 +1,92 @@
+dimension: materials-slide-scripts-evidence-and-examples
+per_module: true
+target:
+  - source: module_file
+    path: slide-script.json
+context:
+  - source: course_info
+    heading: "Learner Profile"
+content_note_en: >-
+  The target content given above is this module's slide-script.json. The context content is the
+  Learner Profile, given so you can check examples and artifacts are contextualised to the learner's
+  actual field or tools rather than generic -- do not judge the profile itself.
+description_en: >-
+  The material makes its points with evidence and examples a learner can inspect -- a graphic that
+  carries what its slide claims, a case drawn from the learner's own tools and artifacts, a table or
+  code block the script tells them what to read out of -- rather than with abstraction, placeholders,
+  or decoration.
+checklist:
+  - id: mee-1
+    scope: per_item
+    item: graphic
+    question: >-
+      Does each graphic carry the evidence its slide's headline claims, rather than illustrating the
+      slide's mood or topic?
+    critical: false
+
+  - id: mee-2
+    scope: per_item
+    item: slide claiming data, structure, or sequence that carries a graphic, image, or bullet list
+    question: >-
+      Where a slide making a claim about data, structure, or sequence carries a graphic, image, or
+      bullet list, does that graphic, image, or bullet list actually show the claim, rather than just
+      decorating or restating it?
+    critical: false
+
+  - id: mee-3
+    scope: per_item
+    item: graphic
+    question: >-
+      Does the script tell the presenter what to point out in each graphic, rather than leaving it
+      unremarked?
+    critical: false
+
+  - id: mee-4
+    scope: per_item
+    item: slide carrying code, a table, or a diagram
+    question: >-
+      For slides carrying code, tables, or diagrams, does the script state the specific reading or
+      conclusion the learner should take from it, rather than only directing that it be walked
+      through?
+    critical: false
+    simplified: true
+
+  - id: mee-5
+    scope: per_item
+    item: slide whose narration covers a point the slide already makes
+    question: >-
+      Where narration covers the same point as slide text, does it add a genuinely new piece of
+      content -- a causal reason, a concrete example, a consequence, or a worked step -- not on the
+      slide? A sentence that swaps in a different word, phrase, or idiom for the same statement
+      without adding new information does NOT count as adding explanation; answer "not_pass" for
+      that.
+    critical: false
+
+  - id: mee-6
+    scope: per_item
+    item: worked example
+    question: >-
+      Does each worked example use a case the learner would actually meet, rather than an abstract
+      placeholder?
+    critical: false
+    simplified: true
+
+  - id: mee-7
+    scope: per_target
+    question: >-
+      Do the examples draw on scenarios, tools, or data specific to the learner profile's field,
+      rather than ones any other field's learner could equally recognize?
+    critical: false
+    simplified: true
+
+  - id: mee-8
+    scope: per_item
+    item: slide carrying an artifact
+    question: >-
+      Judge field-fit by the artifact type/format and tooling the learner would actually encounter
+      (code syntax, API calls, data structures, log lines, spreadsheets), NOT by whether the
+      illustrative business domain (e.g. churn, fraud, house prices) matches the learner's industry --
+      a generic business scenario rendered as the learner's real tools/artifacts still counts as
+      field-fit. In each slide's Slide Content, is the artifact format/tooling one the learner
+      profile would actually work with?
+    critical: false

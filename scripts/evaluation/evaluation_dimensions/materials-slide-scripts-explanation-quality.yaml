@@ -1,0 +1,73 @@
+dimension: materials-slide-scripts-explanation-quality
+per_module: true
+target:
+  - source: module_file
+    path: slide-script.json
+content_note_en: >-
+  The target content given above is this module's slide-script.json. This is a self-contained check
+  -- no other section is needed as context -- looking at whether explanations give the causal account
+  behind what is taught -- why each step follows, why a procedure works, why a likely misconception
+  is wrong -- rather than naming the thing and restating its definition.
+description_en: >-
+  Explanations give the causal account behind what is taught -- why each step follows, why a
+  procedure works, why a likely misconception is wrong -- rather than naming the thing and restating
+  its definition.
+checklist:
+  - id: meq-1
+    scope: per_item
+    item: multi-step process
+    question: >-
+      For multi-step processes, does the script explain why each step leads to the next, rather than
+      only listing the steps in sequence?
+    critical: false
+
+  - id: meq-2
+    scope: per_item
+    item: slide teaching a procedure or code
+    question: >-
+      For slides teaching a procedure or code, does script explain why each step works (underlying
+      mechanism) alongside what worked example does, not just narrate actions taken?
+    critical: false
+
+  - id: meq-3
+    scope: per_item
+    item: worked example
+    question: >-
+      Does the worked example show the intermediate reasoning steps taken to reach the result, not
+      only the final answer?
+    critical: false
+
+  - id: meq-4
+    scope: per_item
+    item: slide stating a definition
+    question: >-
+      When slide content states a definition or term, does paired script add causal mechanism beyond
+      that definition, rather than just repeating same definition in spoken form?
+    critical: false
+    simplified: true
+
+  - id: meq-5
+    scope: per_item
+    item: named misconception
+    question: >-
+      Where a misconception is named, does the script explain the reasoning for why it is wrong,
+      rather than just labeling it incorrect?
+    critical: false
+
+  - id: meq-6
+    scope: per_target
+    question: >-
+      For topics prone to a known learner misconception, does some slide's Script explicitly state a
+      specific wrong belief a learner might hold, rather than skipping straight to the correct
+      account?
+    critical: false
+    simplified: true
+
+  - id: meq-7
+    scope: per_target
+    question: >-
+      Across the module's narration, does the script vary how it opens an analogy or reframing,
+      rather than leaning on one construction -- "It's like…", "Think of it as…", "Imagine…" -- three
+      or more times? Count only rhetorical openers inside the narration itself, not stage directions,
+      step labels, or citation formatting.
+    critical: false

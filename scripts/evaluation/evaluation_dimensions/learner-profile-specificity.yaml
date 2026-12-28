@@ -1,0 +1,76 @@
+dimension: learner-profile-specificity
+target:
+  - source: course_info
+    heading: "Learner Profile"
+content_note_en: >-
+  The target content given above is the Learner Profile section. This is a self-contained check --
+  no other section is needed as context -- looking at whether the profile names a specific starting
+  point, a specific barrier, and a specific destination for a real learner group, and keeps what the
+  learner already has separate from what the course will provide.
+description_en: >-
+  The learner profile names a specific starting point, a specific barrier, and a specific
+  destination for a real learner group, rather than a generic audience descriptor that would fit any
+  technical learner. It states the context the learner works in, and keeps what the learner already
+  has separate from what the course will provide.
+checklist:
+  - id: cilt-1
+    scope: per_target
+    question: >-
+      Does the learner profile state a specific destination or capability the learner reaches by
+      course end, rather than a vague aspirational goal?
+    critical: false
+
+  - id: cilt-2
+    scope: per_target
+    question: >-
+      Does the learner profile identify a specific, real, concrete learner group (describing job,
+      role, context, situation) enough that a reader could tell whether a given learner fits?
+    critical: false
+
+  - id: cilt-3
+    scope: per_target
+    question: >-
+      Does the profile avoid claims that would be true of a generic 'anyone interested in X'
+      audience?
+    critical: false
+
+  - id: cilt-4
+    scope: per_target
+    question: >-
+      Does the profile name a specific starting point -- what the learner already knows, what they
+      can already do, and at what level -- rather than a vague label like "beginners" or "some
+      experience"?
+    critical: false
+    simplified: true
+
+  - id: cilt-5
+    scope: per_target
+    question: >-
+      Does the stated barrier name a specific tool, workflow step, or skill gap rather than a
+      general obstacle citable across unrelated fields?
+    critical: false
+    simplified: true
+
+  - id: cilt-6
+    scope: per_target
+    question: >-
+      Does the profile state prior learning as what the learner can already do with the named
+      learner group's actual current tool, workflow, or role, rather than as courses taken, degrees
+      held, or years served?
+    critical: false
+
+  - id: cilt-7
+    scope: per_target
+    question: >-
+      Does the profile keep its statements about what the learner already has separate from
+      statements about what the course will provide, so the two are distinguishable without reading
+      the outline?
+    critical: false
+
+  - id: cilt-8
+    scope: per_target
+    question: >-
+      Does the profile state what motivates these learners to take the course or describe the
+      setting in which learners will apply what they learn?
+    critical: false
+    simplified: true

@@ -1,0 +1,10 @@
+{
+  "agent": "teaching-faculty",
+  "permissions": {
+    "deny": [
+      "Agent(general-purpose)",
+      "Agent(Explore)",
+      "Agent(Plan)"
+    ]
+  }
+}

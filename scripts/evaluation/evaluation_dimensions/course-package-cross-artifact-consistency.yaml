@@ -1,0 +1,33 @@
+dimension: course-package-cross-artifact-consistency
+target:
+  - source: course_info
+    heading: "Course Outline"
+  - source: all_modules
+    path: slide-script.json
+  - source: all_modules
+    path: assessment.json
+content_note_en: >-
+  The target content given above is the Course Outline plus every module's slide-script.json and
+  assessment.json -- the whole finished course package. This is a self-contained check -- no other
+  section is needed as context -- looking at whether a concept keeps one name as it travels between
+  those three, and whether the writing keeps one register across them.
+description_en: >-
+  A concept keeps one name as it travels from the outline into the slide scripts and the assessment,
+  and the writing keeps one register across those three.
+checklist:
+  - id: cpx-1
+    scope: per_item
+    item: recurring concept
+    question: >-
+      Does each recurring concept keep one name across the outline, the slide scripts, and the
+      assessment -- and where a second name is used, is it explicitly introduced as the same thing?
+    critical: false
+    simplified: true
+
+  - id: cpx-2
+    scope: per_target
+    question: >-
+      When moving from outline prose into a module's slide narration into its assessment wording,
+      does the register stay the same rather than shifting tone abruptly between components?
+    critical: false
+    simplified: true

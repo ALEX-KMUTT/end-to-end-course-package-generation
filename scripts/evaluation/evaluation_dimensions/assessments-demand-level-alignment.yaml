@@ -1,0 +1,70 @@
+dimension: assessments-demand-level-alignment
+per_module: true
+target:
+  - source: module_file
+    path: assessment.json
+context:
+  - source: course_info
+    heading: "Learning Objectives"
+  - source: module_file
+    path: slide-script.json
+content_note_en: >-
+  The target content given above is this module's assessment.json. The context content is the
+  Learning Objectives and this module's own slide-script.json. Use them to check each item's
+  cognitive operation against the demand its objective states and against a memorized-recall
+  shortcut from the module's own script. Do not judge the context itself.
+description_en: >-
+  The thinking an item actually requires matches the thinking its objective demands, not recall
+  dressed in scenario language. Its difficulty comes from the target skill rather than from
+  reading load, outside knowledge, or decorative detail.
+checklist:
+  - id: adl-1
+    scope: per_item
+    item: question
+    question: >-
+      Judge whether the item is evidently intended as evidence of a higher-order objective (apply,
+      analyze, or above) or as a legitimate supporting check of a recall/comprehension-level fact.
+      Skip a recall/comprehension-intended item; a deliberately lower-order supporting item is not
+      a defect on its own. Otherwise, identify the objective/skill the item stands as evidence for
+      and the cognitive operation its demand level requires, then check whether the operation the
+      item actually requires to reach the keyed answer matches that demand level rather than a
+      lower one dressed in scenario language.
+    critical: false
+
+  - id: adl-2
+    scope: per_item
+    item: question
+    question: >-
+      This check applies only to items evidently intended to assess apply, analyze, or
+      higher-order skill; skip an item whose evident intent is only recall or comprehension of a
+      concept or fact. Otherwise, check whether the keyed answer is reachable using only memorized
+      recall of a specific example, phrase, or line of content verbatim from the source material,
+      without applying the target skill or reasoning through the scenario. Answer "not_pass" if
+      that memorized-recall shortcut alone reliably lands on the keyed answer.
+    critical: false
+    simplified: true
+
+  - id: adl-3
+    scope: per_item
+    item: question
+    question: >-
+      Does each item avoid needing outside background knowledge beyond what module content teaches to
+      answer correctly?
+    critical: false
+
+  - id: adl-4
+    scope: per_item
+    item: question
+    question: >-
+      Does each item's stem avoid burying target skill behind dense wording or excess reading load
+      unrelated to objective?
+    critical: false
+    simplified: true
+
+  - id: adl-5
+    scope: per_item
+    item: question
+    question: >-
+      Does each item's scenario/context detail stay necessary for applying target skill, not just
+      decorative complexity?
+    critical: false

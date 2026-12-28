@@ -1,0 +1,123 @@
+dimension: course-information-completeness
+target:
+  - source: course_info
+    heading: "Course Basics"
+context:
+  - source: course_info
+    heading: "Learner Profile"
+  - source: course_info
+    heading: "Learning Objectives"
+  - source: course_info
+    heading: "Course Outline"
+content_note_en: >-
+  The target content given above is the Course Basics section (course name and description). The
+  context content is the Learner Profile, the Learning Objectives, and the Course Outline, given so
+  you can check every claim the name and description make against what the rest of the package
+  actually delivers -- do not judge the profile, objectives, or outline themselves.
+description_en: >-
+  The course name and description together tell a prospective learner everything they need in order
+  to decide: what the course covers and how it is put together, what they must already know, what
+  falls outside it, who it is not for, and what it will not claim to deliver -- and every one of
+  those claims holds up against the objectives, the outline, and the learner profile behind them.
+checklist:
+  - id: cic-1
+    scope: per_target
+    question: >-
+      Does the description state what the course covers, what the learner gains from it, and how it
+      is structured, in terms a newcomer could follow?
+    critical: false
+
+  - id: cic-2
+    scope: per_target
+    question: >-
+      Does the description state what a learner needs to know before starting, specifically enough
+      for a reader to judge whether they qualify, and does it separate what is required from what
+      merely helps?
+    critical: false
+
+  - id: cic-3
+    scope: per_target
+    question: >-
+      Does the description name at least one specific thing the course does not cover, rather than
+      leaving its edge implicit or offering a general disclaimer?
+    critical: false
+
+  - id: cic-4
+    scope: per_target
+    question: >-
+      Does the description keep its promised outcome within what the course can deliver, rather than
+      claiming mastery, completeness, or an outcome the stated time cannot support?
+    critical: false
+
+  - id: cic-5
+    scope: per_target
+    question: >-
+      Does the course name stay within what the description delivers, neither claiming a breadth the
+      description then narrows nor naming a subject the course does not cover?
+    critical: false
+
+  - id: cic-6
+    scope: per_target
+    question: >-
+      Is the course's stated level consistent with its stated prerequisites, rather than
+      contradicting them?
+    critical: false
+
+  - id: cic-7
+    scope: per_target
+    question: >-
+      Does the description name the tools, software, or access a learner needs in order to take
+      part?
+    critical: false
+
+  - id: cic-8
+    scope: per_target
+    question: >-
+      Does every capability, topic, or application the description promises appear in a module that
+      delivers it?
+    critical: false
+
+  - id: cic-9
+    scope: per_target
+    question: >-
+      Where the description implies mastery or depth, does the outline give time and practice enough
+      to support that claim, rather than only exposure?
+    critical: false
+    simplified: true
+
+  - id: cic-10
+    scope: per_target
+    question: >-
+      Would a reader of the description alone be unsurprised by every module in the outline, with no
+      substantial part of the course left unsignalled?
+    critical: false
+    simplified: true
+
+  - id: cic-11
+    scope: per_target
+    question: >-
+      Does the level the course name and description claim match the demand the objectives actually
+      set?
+    critical: false
+
+  - id: cic-12
+    scope: per_target
+    question: >-
+      Does the description name the audience the learner profile describes?
+    critical: false
+    simplified: true
+
+  - id: cic-13
+    scope: per_target
+    question: >-
+      Do the stated exclusions match content genuinely absent from the outline?
+    critical: false
+    simplified: true
+
+  - id: cic-14
+    scope: per_target
+    question: >-
+      Does each module's outline entry name its topics in terms the stated learner can already
+      follow, glossing any technical term the course has not yet taught rather than leaving it
+      bare?
+    critical: false

@@ -1,0 +1,80 @@
+dimension: materials-slide-scripts-learner-activation
+per_module: true
+target:
+  - source: module_file
+    path: slide-script.json
+content_note_en: >-
+  The target content given above is this module's slide-script.json. This is a self-contained check
+  -- no other section is needed as context -- looking at whether the deck asks the learner to do
+  something with what it has taught, gives them what they need to do it, and opens by telling them
+  why it is worth doing.
+description_en: >-
+  The deck asks the learner to do something with what it has taught, gives them what they need to do
+  it, and opens by telling them why it is worth doing.
+checklist:
+  - id: mla-1
+    scope: per_item
+    item: instructional move
+    question: >-
+      For each instructional move used, can you state the specific content need it serves? Answer
+      not_pass if the move could be removed without losing any content the surrounding narration
+      doesn't already cover.
+    critical: false
+
+  - id: mla-2
+    scope: per_target
+    question: >-
+      Does module include at least one worked-example move and one check-for-understanding move
+      distinct from plain explanation, each with own scripted narration beats?
+    critical: false
+
+  - id: mla-3
+    scope: per_item
+    item: generative prompt
+    question: >-
+      Do the mid-module generative prompts require active learner response (predicting, recalling,
+      explaining) rather than passive rhetorical questions read aloud by the instructor?
+    critical: false
+
+  - id: mla-4
+    scope: per_item
+    item: assigned task
+    question: >-
+      For every task/question narration assigns learner, does narration also give complete model
+      answer or worked solution, not leave answer implied only?
+    critical: false
+    simplified: true
+
+  - id: mla-5
+    scope: per_item
+    item: assigned task
+    question: >-
+      List every activity, exercise, or question the module's narration assigns the learner to do.
+      For each one, does the narration alone (not the slide's visual table/card/diagram) state every
+      specific value, scenario, or prompt the learner needs to complete it? Answer "not_pass" if any
+      single required data point for an assigned task exists only in the visual, never stated in the
+      narration.
+    critical: false
+    simplified: true
+
+  - id: mla-6
+    scope: per_target
+    question: >-
+      Does module's opening slide script name concrete topic-specific reason (problem, scenario,
+      stake) to care, not generic opener swappable to any subject?
+    critical: false
+
+  - id: mla-7
+    scope: per_target
+    question: >-
+      Does opening framing state what learner will be able to do after module, phrased as concrete
+      skill/capability tied to module topic?
+    critical: false
+    simplified: true
+
+  - id: mla-8
+    scope: per_target
+    question: >-
+      Does framing tie stated reason-to-care to content that module's slides actually deliver, rather
+      than promise unrelated to scripted material?
+    critical: false

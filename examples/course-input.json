@@ -1,0 +1,27 @@
+{
+  "course_structure": {
+    "domain": "Running Effective Team Meetings",
+    "language": "English",
+    "learning_goal": [
+      "Write a meeting agenda that states the decision each item needs",
+      "Close a meeting with action items that each have an owner and a due date"
+    ],
+    "additional_context": "Tool-agnostic. Learners bring the agenda of one real meeting they run.",
+    "duration": "2 hours"
+  },
+  "learner_profile": {
+    "background_knowledge": "Has joined many team meetings and has run a few, without any training in how to plan or close one",
+    "education_level": "non-degree",
+    "role": "New team lead",
+    "need_and_barriers": "Runs a weekly meeting that often goes over time and ends without clear next steps, and does not know what to change first",
+    "domain_expertise": "beginner"
+  },
+  "instructor_preference": {
+    "emphasis_and_intent": "Practice over theory",
+    "style": null,
+    "assessment_focus": null,
+    "assessment_format": "quiz"
+  },
+  "institutional_requirement": null,
+  "user_reference": null
+}

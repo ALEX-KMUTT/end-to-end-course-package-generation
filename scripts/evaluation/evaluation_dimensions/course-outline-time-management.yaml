@@ -1,0 +1,35 @@
+dimension: course-outline-time-management
+target:
+  - source: course_info
+    heading: "Course Outline"
+content_note_en: >-
+  The target content given above is the Course Outline, including each topic's stated duration
+  where present. This is a self-contained check -- no other section is needed as context -- looking
+  at whether durations reflect what each topic actually contains and set aside identifiable time for
+  the learner to practise.
+description_en: >-
+  Where the outline displays timing for its topics, the durations reflect what each topic actually
+  contains and set aside identifiable time for the learner to practise.
+checklist:
+  - id: tm-1
+    scope: per_target
+    question: >-
+      Do topic or module durations vary with the number of knowledge elements they contain?
+    critical: false
+    simplified: true
+
+  - id: tm-2
+    scope: per_target
+    question: >-
+      Do procedure topics carry more time than a similar quantity of facts?
+    critical: false
+    simplified: true
+
+  - id: tm-3
+    scope: per_target
+    question: >-
+      Does the outline allocate identifiable and proportionate time to learner practice -- stated
+      separately from exposition time rather than folded into it -- rather than being exposition
+      throughout?
+    critical: false
+    simplified: true

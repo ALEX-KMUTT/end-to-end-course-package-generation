@@ -1,0 +1,72 @@
+dimension: materials-slide-scripts-content-arrangement
+per_module: true
+target:
+  - source: module_file
+    path: slide-script.json
+content_note_en: >-
+  The target content given above is this module's slide-script.json. This is a self-contained check
+  -- no other section is needed as context -- looking at whether nothing is used before the learner
+  has it, demonstration comes before independent practice, and the deck changes what it is doing
+  often enough to keep attention working.
+description_en: >-
+  Nothing is used before the learner has it, demonstration comes before independent practice, and
+  the deck changes what it is doing often enough to keep attention working.
+checklist:
+  - id: mca-1
+    scope: per_item
+    item: term
+    question: >-
+      Distinguish two cases: (a) the narration merely names or previews a term as an upcoming topic
+      (e.g. "we'll get to overfitting later") without using its meaning for any reasoning -- this is
+      allowed; (b) the narration uses the term's meaning to make, follow, or explain an argument
+      before that term is formally defined -- this is not. Does the narration avoid case (b) for
+      every term it uses before its own defining slide?
+    critical: false
+
+  - id: mca-2
+    scope: per_item
+    item: acronym
+    question: >-
+      Does slide script narration avoid using acronyms or shorthand for a term before the full term
+      has been introduced somewhere earlier in the deck?
+    critical: false
+
+  - id: mca-3
+    scope: per_item
+    item: slide explaining on-screen content
+    question: >-
+      When a slide's script narration explains on-screen code, table, or diagram content, does it
+      rely only on terms already defined in a prior slide's script rather than assuming unintroduced
+      vocabulary?
+    critical: false
+
+  - id: mca-4
+    scope: per_target
+    question: >-
+      Does worked example's script time land before any independent-practice or assessment prompt
+      for that same procedure, not after or missing?
+    critical: false
+    simplified: true
+
+  - id: mca-5
+    scope: per_target
+    question: >-
+      Does the module include generative prompts (predict, retrieve, self-explain, apply) at points
+      other than the final slide?
+    critical: false
+    simplified: true
+
+  - id: mca-6
+    scope: per_item
+    item: segment boundary
+    question: >-
+      Does each major topic transition (segment boundary) in the slide script pair with its own
+      generative prompt, rather than one prompt covering the whole module?
+    critical: false
+
+  - id: mca-7
+    scope: per_target
+    question: >-
+      Are the module's instructional moves spread across the module rather than clustered in just
+      one segment?
+    critical: false
