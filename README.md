@@ -298,4 +298,4 @@ S. Tatitaisakul, P. Santifuengkul, and W. Chaisangmongkon, "End-to-End Course-Pa
 
 ## 📜 License
 
-No license file yet — all rights reserved until one is added.
+Released under the [MIT License](LICENSE).

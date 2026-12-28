@@ -2,6 +2,7 @@
   "name": "instructional-course-builder",
   "description": "Multi-agent plugin that turns a JSON course input into a full course information package: course document, module directories, assignments, and learning materials.",
   "version": "0.1.0",
+  "license": "MIT",
   "author": {
     "name": "Peerawat"
   }
